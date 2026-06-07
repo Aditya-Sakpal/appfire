@@ -6,3 +6,8 @@ venv/
 data/
 *.db
 _brief.txt
+
+# Local environment / secrets (never commit real values; see .env.example)
+.env
+.env.*
+!.env.example
