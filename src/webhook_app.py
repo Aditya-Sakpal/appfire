@@ -86,3 +86,14 @@ def hris_webhook(payload: WebhookPayload):
     # Failed provisioning still returns 200: receipt acknowledged, the HRIS
     # must not re-deliver; recovery is the operator's via retry_provision.
     return JSONResponse(status_code=200, content=result)
+
+
+def run() -> None:
+    """Entry point for `python -m src.webhook_app`."""
+    import uvicorn
+
+    uvicorn.run(app, host="127.0.0.1", port=8000)
+
+
+if __name__ == "__main__":
+    run()
