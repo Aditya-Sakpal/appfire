@@ -79,6 +79,27 @@ Interactive API docs are available at `http://127.0.0.1:8000/docs`.
 
 ### Sample requests
 
+The `curl` examples below are written for **bash** (macOS, Linux, Git Bash) —
+single-quoted JSON with `\` line continuation. On **Windows PowerShell**, that
+quoting does not carry over; use `Invoke-RestMethod` instead, e.g. the valid
+hire:
+
+```powershell
+$body = @{
+  event_id   = "evt_001"
+  event_type = "employee.hired"
+  employee   = @{
+    employee_id = "emp_001"
+    name        = "Ada Lovelace"
+    email       = "ada@example.com"
+    role        = "engineer"
+  }
+} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/webhooks/hris `
+  -ContentType "application/json" -Body $body
+# -> status provisioned, granted_apps {google_workspace, jira, slack}
+```
+
 Valid hire (engineer → slack, google_workspace, jira):
 
 ```bash
