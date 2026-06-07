@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "it-onboarding-automator": {
+      "command": "python",
+      "args": ["-m", "src.mcp_server"],
+      "env": {
+        "ONBOARDING_DB_PATH": "data/onboarding.db"
+      }
+    }
+  }
+}
